@@ -1,0 +1,349 @@
+/* --- General Styles & Variables --- */
+:root {
+    --primary-color: #6d28d9;
+    --secondary-color: #ec4899;
+    --background-color: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --text-dark: #1f2933;
+    --text-muted: #6b7280;
+    --border-color: rgba(255, 255, 255, 0.4);
+    --radius-lg: 20px;
+    --radius-md: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: var(--background-color) url('https://www.transparenttextures.com/patterns/soft-wallpaper.png');
+    background-attachment: fixed;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Glassmorphism Base Style --- */
+.glass-effect {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px 0 rgba(109, 40, 217, 0.2);
+}
+
+/* --- Header & Navigation --- */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    border-radius: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Hero Section --- */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(-45deg, #6d28d9, #ec4899, #8b5cf6, #d946ef);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+.hero-content {
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    color: var(--text-dark);
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--text-dark); }
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden; /* Ensures the text is not seen before the animation */
+    border-right: .15em solid var(--text-dark); /* The typewriter cursor */
+    white-space: nowrap; /* Keeps the content on a single line */
+    margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+    letter-spacing: .15em; /* Adjust as needed */
+    animation: 
+        typing 3.5s steps(40, end),
+        blink-caret .75s step-end infinite;
+}
+
+/* --- Main Content --- */
+main {
+    padding: 8rem 2rem 2rem; /* Add top padding to offset fixed header */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+main h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+/* --- Forms & Role Selection --- */
+#role-selection, #login-role-selection, form {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+form {
+    max-width: 500px;
+    margin: 2rem auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+input, select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--text-dark);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+/* --- Buttons --- */
+button {
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(109, 40, 217, 0.4);
+}
+
+button:hover, .btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(109, 40, 217, 0.4);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-hero {
+    margin-top: 1.5rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- Event Cards --- */
+#events-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.event-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(109, 40, 217, 0.3);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.event-card h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.event-tag {
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+/* --- Admin Dashboard --- */
+.admin-container {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    min-height: 100vh;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.sidebar nav ul {
+    flex-direction: column;
+    padding-top: 1rem;
+}
+
+.sidebar nav li {
+    margin: 0.5rem 0;
+}
+
+.sidebar nav a {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    display: block;
+    color: var(--text-dark);
+    transition: background-color 0.3s ease;
+}
+
+.sidebar nav a.active, .sidebar nav a:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--primary-color);
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+    padding-top: 6rem; /* Adjust for fixed header */
+}
+
+.main-content header {
+    position: static;
+    width: auto;
+    box-shadow: none;
+    background: none;
+    padding: 0 0 2rem 0;
+}
+
+.main-content header h1 {
+    color: var(--primary-color);
+}
+
+#analytics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 2.5rem;
+    margin: 0.5rem 0 0 0;
+    color: var(--primary-color);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    nav ul {
+        margin-top: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - College Event Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="glass-effect">
+        <h1>Login</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="login-container">
+        <div id="login-role-selection" class="glass-effect">
+            <h2>Choose Your Role</h2>
+            <button id="show-user-login">Login as User</button>
+            <button id="show-admin-login">Login as Admin</button>
+        </div>
+
+        <!-- User Login Form -->
+        <form id="user-login-form" class="hidden glass-effect">
+            <h3>Login as User</h3>
+            <div>
+                <label for="user-email">Email</label>
+                <input type="email" id="user-email-login" required>
+            </div>
+            <div>
+                <label for="user-password">Password</label>
+                <input type="password" id="user-password-login" required>
+            </div>
+            <button type="submit">Login as User</button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form id="admin-login-form" class="hidden glass-effect">
+            <h3>Login as Admin</h3>
+            <div>
+                <label for="admin-email">Email</label>
+                <input type="email" id="admin-email-login" required>
+            </div>
+            <div>
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password-login" required>
+            </div>
+            <button type="submit">Login as Admin</button>
+        </form>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar glass-effect">
+            <h2>Admin Menu</h2>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#" id="nav-manage-events">Manage Events</a></li>
+                    <li><a href="index.html">View Site</a></li>
+                    <li><a href="#" id="logout">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1 id="main-header">Dashboard</h1>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section">
+                <div id="analytics">
+                    <div class="card glass-effect"><p>Total Users</p><h3 id="total-users">0</h3></div>
+                    <div class="card glass-effect"><p>Total Events</p><h3 id="total-events">0</h3></div>
+                    <div class="card glass-effect"><p>Total Registrations</p><h3 id="total-registrations">0</h3></div>
+                </div>
+            </section>
+
+            <!-- Manage Events Section -->
+            <section id="manage-events-section" class="hidden">
+                <h2>Create Event</h2>
+                <form id="create-event-form" class="glass-effect">
+                    <div><label for="title">Title</label><input type="text" id="title" required></div>
+                    <div><label for="description">Description</label><textarea id="description" required></textarea></div>
+                    <div><label for="date">Date</label><input type="date" id="date" required></div>
+                    <div><label for="time">Time</label><input type="time" id="time" required></div>
+                    <div><label for="venue">Venue</label><input type="text" id="venue" required></div>
+                    <div><label for="category">Category</label><input type="text" id="category" required></div>
+                    <div><label for="capacity">Capacity</label><input type="number" id="capacity" required></div>
+                    <button type="submit">Create Event</button>
+                </form>
+
+                <h2>All Events</h2>
+                <div id="events-list">
+                    <!-- Events will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- View Participants Section -->
+            <section id="view-participants-section" class="hidden">
+                <h2 id="participants-event-title">Event Participants</h2>
+                <div id="participants-list" class="glass-effect" style="padding: 2rem; border-radius: 20px;">
+                    <!-- Participants will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

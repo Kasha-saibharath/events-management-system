@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - College Event Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="glass-effect">
+        <h1>Register</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="register-container">
+        <div id="role-selection" class="glass-effect">
+            <h2>Choose Your Role</h2>
+            <button id="show-user-form">Register as User</button>
+            <button id="show-admin-form">Register as Admin</button>
+        </div>
+
+        <!-- User Registration Form -->
+        <form id="user-register-form" class="hidden glass-effect">
+            <h3>Register as User</h3>
+            <div>
+                <label for="user-name">Name</label>
+                <input type="text" id="user-name" required>
+            </div>
+            <div>
+                <label for="user-email">Email</label>
+                <input type="email" id="user-email" required>
+            </div>
+            <div>
+                <label for="user-password">Password</label>
+                <input type="password" id="user-password" required>
+            </div>
+            <div>
+                <label for="year">Year</label>
+                <select id="year" required>
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+            </div>
+            <div>
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE">Computer Science</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="MECH">Mechanical</option>
+                    <option value="CIVIL">Civil</option>
+                </select>
+            </div>
+            <button type="submit">Register as User</button>
+        </form>
+
+        <!-- Admin Registration Form -->
+        <form id="admin-register-form" class="hidden glass-effect">
+            <h3>Register as Admin</h3>
+            <div>
+                <label for="admin-email">Email</label>
+                <input type="email" id="admin-email" required>
+            </div>
+            <div>
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" required>
+            </div>
+            <button type="submit">Register as Admin</button>
+        </form>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>
